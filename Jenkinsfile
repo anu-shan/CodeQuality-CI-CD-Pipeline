@@ -36,14 +36,25 @@ pipeline {
         bat 'docker build -t codequality:latest .'
               }
            }
-        stage('Docker Push') {
+       
+stage('Docker Push') {
     steps {
-        script {
-            docker.withRegistry('', 'dockerhub-token') {
-                docker.image('anuaadhi/codequality:latest').push()
-            }
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-token',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_PASS'
+        )]) {
+            bat '''
+                @echo off
+                echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                docker tag codequality:latest %DOCKER_USER%/codequalityci-cd:latest
+                docker push %DOCKER_USER%/codequalityci-cd:latest
+            '''
         }
     }
 }
+
+        }
     }
 }
+
