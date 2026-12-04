@@ -15,6 +15,7 @@ public class StudentApplication {
         students.put(1, new Student(1, "Anu", "Java"));
         students.put(2, new Student(2, "shanthosh", "Python"));
         students.put(3, new Student(3, "Aadhiran", "DevOps"));
+         students.put(4, new Student(4, "Anu priyanka", "Testing"));
     }
 
     public static void main(String[] args) {
