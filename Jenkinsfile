@@ -39,7 +39,7 @@ pipeline {
         stage('Docker Push') {
     steps {
         script {
-            docker.withRegistry('', 'dockerhub-credentials') {
+            docker.withRegistry('', 'dockerhub-token') {
                 docker.image('anuaadhi/codequality:latest').push()
             }
         }
