@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/anu-shan/CodeQuality-CI-CD-Pipeline.git'
+            }
+        }
+        stage('Maven Build') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+        stage('Unit Test') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    bat 'mvn sonar:sonar'
+                }
+                }
+            }
+            stage('Quality Gate') {
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                  waitForQualityGate abortPipeline: true
+                }
+                }
+            }
+            stage('Docker Build') {
+                  steps {
+        bat 'docker build -t codequality .'
+              }
+           }
+        stage('Docker Push') {
+    steps {
+        script {
+            docker.withRegistry('', 'dockerhub-credentials') {
+                docker.image('anuaadhi/codequality:latest').push()
+            }
+        }
+    }
+}
+    }
+}
