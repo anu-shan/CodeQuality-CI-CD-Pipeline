@@ -1,4 +1,5 @@
 pipeline {
+    // Testing GitHub webhook automatic trigger
     agent any
 
     stages {
