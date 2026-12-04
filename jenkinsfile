@@ -33,7 +33,7 @@ pipeline {
             }
             stage('Docker Build') {
                   steps {
-        bat 'docker build -t codequality .'
+        bat 'docker build -t codequality:latest .'
               }
            }
         stage('Docker Push') {
